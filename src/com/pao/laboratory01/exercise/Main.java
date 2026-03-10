@@ -28,6 +28,7 @@ public class Main {
             System.out.print("Alege opțiunea: ");
 
             int option = scanner.nextInt();
+            scanner.nextLine();
 
             switch (option) {
                 case 1:
@@ -46,7 +47,14 @@ public class Main {
                     // 1. Citește numele mașinii de la tastatură (scanner.next())
                     // 2. Citește textul review-ului (scanner.next())
                     // 3. Apelează carService.addReview(carName, review)
-                    System.out.println("TODO — implementează adăugare review");
+                    System.out.print("Introdu numele mașinii: ");
+                    //scanner.nextLine();
+                    String carName = scanner.nextLine();
+                     // enter de la citire
+                    System.out.print("Introdu textul review-ului: ");
+                    String review = scanner.nextLine();
+                    carService.addReview(carName, review);
+                    System.out.println("Review adaugat cu succes!");
                     break;
                 case 0:
                     System.out.println("La revedere!");

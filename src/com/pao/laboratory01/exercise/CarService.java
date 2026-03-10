@@ -81,6 +81,21 @@ public class CarService {
      */
     public void addReview(String carName, String review) {
         // TODO: implementează aici
+        for(int i = 0;i<cars.length;i++){
+            if(cars[i].getName().equals(carName)){
+                String[] currentReviews = cars[i].getReviews();
+                if(currentReviews == null){
+                    currentReviews = new String[0];
+                }
+                String[] newReviews = new String[currentReviews.length + 1];
+                System.arraycopy(currentReviews, 0,newReviews ,0,currentReviews.length);
+                newReviews[newReviews.length - 1] = review;
+                cars[i].setReviews(newReviews);
+                System.out.println("Review-ul a fost adaugat cu succes");
+                return;
+            }
+        }
+        System.out.println("Masina nu a fost gasita");
     }
 }
 
