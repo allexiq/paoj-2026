@@ -1,27 +1,38 @@
 package com.pao.project.biblioteca.service;
-import com.pao.project.biblioteca.model.*;
-import java.util.*;
+
+import com.pao.project.biblioteca.model.Reader;
+import com.pao.project.biblioteca.repository.CititorRepository;
+import java.util.Collection;
 
 public class UserService {
     private static UserService instance;
-    private Map<String, Reader> readersMap; // Folosim Map pentru cautare/stergere rapida dupa ID
-    private UserService() {
-        readersMap=new HashMap<>();
-    }
+    private final CititorRepository cititorRepository = new CititorRepository();
+    private final AuditService audit = AuditService.getInstance();
+
+    private UserService() {}
+
     public static UserService getInstance() {
-        if (instance==null) instance=new UserService();
+        if (instance == null) instance = new UserService();
         return instance;
     }
+
     public void addReader(Reader reader) {
-        readersMap.put(reader.getId(), reader);
+        audit.logActiune("inregistreaza_cititor");
+        cititorRepository.save(reader);
     }
-    public void removeReader(String id) {
-        readersMap.remove(id);
+
+    public void removeReader(String nume) {
+        audit.logActiune("elimina_cititor");
+        cititorRepository.delete(nume);
     }
-    public Reader getReader(String id) {
-        return readersMap.get(id);
+
+    public Reader getReader(String nume) {
+        audit.logActiune("cauta_cititor");
+        return cititorRepository.findById(nume).orElse(null);
     }
+
     public Collection<Reader> getAllReaders() {
-        return readersMap.values();
+        audit.logActiune("listeaza_cititori");
+        return cititorRepository.findAll();
     }
 }
